@@ -380,6 +380,37 @@ body:has(#nl-badge-frame) .foot{padding-bottom:32px}
 body:has(#nl-badge-frame) .tabbar{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 body:has(#nl-badge-frame) #site{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
 }
+/* スマホ：今週のピックアップと系統のカードを小さく（2026-12-01） */
+@media(max-width:600px){
+.tags{gap:12px}
+.tag{flex-basis:220px;padding-top:42px}
+.str{height:50px}
+.tsh{inset:49px -6px -7px 6px;clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%,0 28px)}
+.tb{gap:6px;padding:32px 14px 14px;clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%,0 28px)}
+.hole{top:11px;width:14px;height:14px;margin-left:-7px;box-shadow:0 0 0 3px var(--ring)}
+.ico{width:44px;height:48px}
+.stamp{font-size:13px;padding:0 6px}
+.brn{margin:0;font-size:16px}
+.nm{font-size:14px;line-height:1.4}
+.sp div{padding:3px 0;font-size:13px}
+.yen{font-size:22px}
+.cm{font-size:13px;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.buy{min-height:44px;font-size:15px}
+.styles>*{flex-basis:min(72vw,264px)}
+.fab{height:128px}
+.grom{top:10px;left:10px;width:14px;height:14px;box-shadow:0 0 0 3px #c9c9c6}
+.fcb{gap:6px;padding:10px 14px 14px}
+.fci{gap:4px}
+.fci .fen{margin:0 0 -3px}
+.fcb h4{font-size:18px}
+.fcb p{font-size:14px;line-height:1.6}
+.fbr li{gap:8px;padding:4px 0}
+.fbr b{font-size:14px;line-height:1.35}
+.fbr small{display:none}
+.fbr a{min-height:40px;padding:0 10px;font-size:13px}
+.fcl{gap:6px;padding-top:4px}
+.fcl a{min-height:42px;font-size:13px}
+}
 </style>
 </head>
 <body>
