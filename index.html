@@ -436,6 +436,24 @@ body:has(#nl-badge-frame) #site{padding-bottom:calc(122px + env(safe-area-inset-
 .fcl a{min-height:42px;font-size:13px}
 }
 </style>
+<script>
+/* Google アナリティクス（GA4）。GA_ID に測定ID（G-で始まる）を入れると動く。
+   運営者のブラウザ（#setup を一度でも開いたもの）は数えない。メルカリへのリンクが押されたら mercari_click を送る（リンクは書き換えない） */
+window.GA_ID='';
+(function(){
+ var id=window.GA_ID,off=false;
+ try{if(location.hash==='#setup')localStorage.setItem('drk_noga','1');off=localStorage.getItem('drk_noga')==='1'}catch(e){}
+ if(!/^G-[A-Z0-9]+$/.test(id)||off)return;
+ var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+ gtag('js',new Date());gtag('config',id);
+ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="https://jp.mercari.com/"]');if(!a)return;
+  var sec=a.closest('section[id],dialog[id]');
+  gtag('event','mercari_click',{link_url:a.getAttribute('href'),section:sec?sec.id:'',link_text:(a.getAttribute('aria-label')||a.textContent||'').trim().slice(0,80)});
+ },true);
+})();
+</script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -553,6 +571,7 @@ body:has(#nl-badge-frame) #site{padding-bottom:calc(122px + env(safe-area-inset-
   <dl class="info">
    <div><dt>広告について</dt><dd>このサイトはメルカリのアフィリエイトプログラム「メルカリアンバサダー」を利用しています。リンク経由で購入があると、運営者にメルカリポイントが付与されることがあります。商品の価格は変わりません。</dd></div>
    <div><dt>購入の前に</dt><dd>価格・サイズ・状態は掲載時点のものです。売り切れや価格の変更もあります。最新の情報と商品の状態は、メルカリの商品ページで出品者の説明と写真を確認してください。購入はメルカリ上での取引です。</dd></div>
+   <div id="gainfo" hidden><dt>アクセス解析について</dt><dd>このサイトでは、Google アナリティクスを使ってアクセス状況（見られたページや、メルカリへのリンクが押された回数など）を調べています。データはCookieを使って集められ、名前やメールアドレスなど個人を特定する情報は含みません。データの使われ方は<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのポリシー</a>、集められたくない場合は<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google アナリティクス オプトアウト アドオン</a>をご覧ください。</dd></div>
    <div><dt>公式サイトではありません</dt><dd>当サイトはメルカリおよび掲載ブランドの公式サイトではなく、各社とは関係ありません。ブランド名は商品の説明のために記載しています。</dd></div>
   </dl>
  </div>
@@ -1105,6 +1124,7 @@ addEventListener('hashchange',()=>syncML(true));
 const start=d=>{const h=d&&d.S&&d.base&&!same(d.S,d.base)?d.S:null;S=h?fill(clone(h)):(load()||clone(SAVED));route();syncML(false)};
 window.claude?.hot?.snapshot?.(()=>({S,base:SAVED}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+byId('gainfo').hidden=!/^G-[A-Z0-9]+$/.test(window.GA_ID||'');
 /* TikTokの中のブラウザ：メルカリのアプリが開かないので、ブラウザで開き直す案内を出す。メルカリのリンクは書き換えない */
 {
 const TT=/BytedanceWebview|musical_ly|ByteLocale|TikTok/i.test(navigator.userAgent);
