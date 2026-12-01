@@ -372,6 +372,20 @@ h2{font-size:26px}
 }
 @media(max-width:420px){.g3{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sw{animation:none}.mbar i{transition:none}}
+/* TikTokの中のブラウザで開いたときの案内（2026-12-02） */
+.ttbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px var(--gut);background:var(--cta);color:#fff;font-size:14px;line-height:1.6}
+.ttbar p{margin:0;flex:1 1 260px}
+.ttbar button{min-height:44px;padding:0 14px;border:0;background:#fff;color:#0b1a8a;font:inherit;font-weight:700;cursor:pointer}
+.ttd{width:min(440px,calc(100% - 32px));max-width:none;padding:22px;border:0;background:var(--bg);color:var(--ink);box-shadow:8px 10px 0 var(--shade)}
+.ttd::backdrop{background:rgb(0 0 0/.6)}
+.ttd h2{margin:0 0 8px;font-size:21px}
+.ttd p{margin:0 0 10px;font-size:15px}
+.ttd ol{display:grid;gap:4px;margin:0 0 14px;padding-left:1.4em;font-size:15px}
+.ttu{display:flex;gap:8px}
+.ttu input{flex:1;min-width:0;padding:8px 10px;border:1.5px solid var(--line);border-radius:0;background:var(--bone);color:var(--ink);font:inherit;font-size:16px}
+.ttu button,.ttb button,.ttb a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}
+.ttb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ttb a{flex:1 1 auto}
 /* Instagram の紹介欄（2026-12-01） */
 .igb{border-bottom:1px solid var(--line)}
 .igw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 48px}
@@ -472,6 +486,7 @@ body:has(#nl-badge-frame) #site{padding-bottom:calc(122px + env(safe-area-inset-
 
 <div id="site">
 <div class="draftbar" id="draftbar" hidden><span>このブラウザの下書きを表示しています。公開ページにはまだ反映されていません。</span><a href="#setup">リンク設定を開く</a></div>
+<div class="ttbar" id="ttbar" hidden><p><b>TikTokの中で開いています。</b>メルカリのアプリで見るには、右上の「…」から「ブラウザで開く」を選んで、このサイトを開き直してください。</p><button type="button" id="ttcopy">URLをコピー</button></div>
 <header class="hero" id="top">
  <div class="hin">
   <nav class="nav" aria-label="サイト内">
@@ -559,6 +574,13 @@ body:has(#nl-badge-frame) #site{padding-bottom:calc(122px + env(safe-area-inset-
  <a href="#looks" data-sec="looks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5a2 2 0 1 1 2-2M12 7.5V10M12 10 3 16.5h18z"/></svg>コーデ</a>
  <a href="#sellers" data-sec="sellers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg>出品者</a>
 </nav>
+<dialog class="ttd" id="ttd" aria-labelledby="ttd-h">
+ <h2 id="ttd-h">メルカリのアプリで開くには</h2>
+ <p>TikTokの中のブラウザでは、メルカリのアプリが開きません。</p>
+ <ol><li>右上の「…」を押す</li><li>「ブラウザで開く」（「Safariで開く」など）を選ぶ</li><li>開いたサイトで、もう一度「メルカリで見る」を押す</li></ol>
+ <p class="ttu"><input id="ttu" readonly aria-label="このサイトのURL"><button type="button" id="ttc2">URLをコピー</button></p>
+ <div class="ttb"><a id="ttgo" href="#" rel="noopener">このままブラウザで見る</a><button type="button" id="ttx">閉じる</button></div>
+</dialog>
 <dialog class="ml" id="ml" aria-labelledby="ml-h">
  <div class="mlw">
   <div class="mlh"><div><p class="mlk">系統別のブランド一覧</p><h2 id="ml-h">系統</h2><span class="mle lat" id="ml-e"></span></div><button type="button" class="mlx" id="mlx">閉じる<span aria-hidden="true">×</span></button></div>
@@ -1083,6 +1105,28 @@ addEventListener('hashchange',()=>syncML(true));
 const start=d=>{const h=d&&d.S&&d.base&&!same(d.S,d.base)?d.S:null;S=h?fill(clone(h)):(load()||clone(SAVED));route();syncML(false)};
 window.claude?.hot?.snapshot?.(()=>({S,base:SAVED}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+/* TikTokの中のブラウザ：メルカリのアプリが開かないので、ブラウザで開き直す案内を出す。メルカリのリンクは書き換えない */
+{
+const TT=/BytedanceWebview|musical_ly|ByteLocale|TikTok/i.test(navigator.userAgent);
+if(TT){
+ const bar=byId('ttbar'),dlg=byId('ttd'),url=location.origin+location.pathname;
+ bar.hidden=false;byId('ttu').value=url;
+ const copy=async b=>{let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){try{const i=byId('ttu');i.focus();i.select();ok=document.execCommand('copy')}catch(_){}}b.textContent=ok?'コピーしました':'長押しでコピーしてください'};
+ byId('ttcopy').addEventListener('click',e=>copy(e.currentTarget));
+ byId('ttc2').addEventListener('click',e=>copy(e.currentTarget));
+ byId('ttx').addEventListener('click',()=>dlg.close());
+ byId('ttgo').addEventListener('click',()=>{try{sessionStorage.setItem('ttok','1')}catch(_){}dlg.close()});
+ document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="https://jp.mercari.com/"]');
+  if(!a||a.id==='ttgo')return;
+  let ok=false;try{ok=sessionStorage.getItem('ttok')==='1'}catch(_){}
+  if(ok)return;
+  e.preventDefault();
+  const g=byId('ttgo');g.setAttribute('href',a.getAttribute('href'));g.target=a.target||'_self';
+  if(!dlg.open)dlg.showModal();
+ },true);
+}
+}
 }
 </script>
 </body>
