@@ -534,7 +534,7 @@ body:has(#nl-badge-frame) #site{padding-bottom:calc(122px + env(safe-area-inset-
 
 <footer class="band night foot"><div class="wrap fin">
  <div><p class="flogo lat">DESIGNERS RACK</p><p>PR　メルカリアンバサダーを利用しています。<br>最終更新　<span id="upd">2026年11月24日</span></p></div>
- <nav class="fnav" aria-label="フッター"><a href="#pickup">ピックアップ</a><a href="#styles">系統</a><a href="#brands">ブランド</a><a href="#looks">コーデ</a><a href="#sellers">出品者</a><a href="#about">このサイトについて</a><a href="#setup">運営者用：リンク設定</a></nav>
+ <nav class="fnav" aria-label="フッター"><a href="#pickup">ピックアップ</a><a href="#styles">系統</a><a href="#brands">ブランド</a><a href="#looks">コーデ</a><a href="#sellers">出品者</a><a href="#about">このサイトについて</a></nav>
 </div></footer>
 <nav class="tabbar" id="tabbar" aria-label="セクション">
  <a href="#pickup" data-sec="pickup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5 12 4h8v8l-8.5 8.5z"/><circle cx="16" cy="8" r="1.6"/></svg>おすすめ</a>
@@ -621,7 +621,7 @@ body:has(#nl-badge-frame) #site{padding-bottom:calc(122px + env(safe-area-inset-
 {"id":"v16","name":"www.27","styles":["antwerp"],"good":"アンドゥムルメステール、グッチ（トムフォード期）","note":"評価352件・星5。アンドゥムルメステールが特に多い。","url":"https://jp.mercari.com/user/profile/970251883?afid=9498441712","own":false},
 {"id":"v17","name":"りりり","styles":["under"],"good":"goa","note":"評価346件・星5。goaの服と小物が中心。","url":"https://jp.mercari.com/user/profile/584779947?afid=9498441712","own":false},
 {"id":"v18","name":"See you someday!","styles":["hedi"],"good":"ディオールオム","note":"評価2,005件・星5。服以外（化粧品など）の出品も混ざる。","url":"https://jp.mercari.com/user/profile/504299028?afid=9498441712","own":false}
-],"sns":{"ig":"","x":""}}</script>
+],"sns":{"ig":"https://www.instagram.com/designers.rack/","x":""}}</script>
 
 <script>
 {
@@ -930,7 +930,8 @@ function rSellers(){
   return `<article class="sc"><div class="sch"><span class="mono" aria-hidden="true">${esc(m)}</span><div class="scn">${esc(s.name)}</div>${s.sample?'<span class="stamp">見本</span>':''}</div><div class="stg">${ST.filter(t=>inStyle(s,t.id)).map(t=>`<span>${esc(t.n)}</span>`).join('')}</div>${s.good?`<p class="scg"><b>得意なアイテム</b>${esc(s.good)}</p>`:''}${s.note||s.own?`<p class="scm">${s.own?ownNote(s.note):esc(s.note)}</p>`:''}${ext('buy',href,'メルカリで出品を見る',`${s.name}の出品をメルカリで見る`)}</article>`;
  }).join('')||'<p class="sempty">この系統の出品者はまだいません。</p>';
  const ns=S.sellers.filter(s=>s.sample).length;
- byId('snote2').textContent=(ns?`※${ns}件は見本です（リンク先は系統の検索結果）。`:'')+'掲載を望まない出品者の方は、運営者のSNSへご連絡ください。出品者から掲載料は受け取っていません。';
+ const igu=snsOk(S.sns.ig)?String(S.sns.ig).trim():'';
+ byId('snote2').innerHTML=esc(ns?`※${ns}件は見本です（リンク先は系統の検索結果）。`:'')+'掲載を望まない出品者の方は、'+(igu?`<a href="${esc(igu)}" target="_blank" rel="noopener">運営者のInstagram</a>`:'運営者のSNS')+'へご連絡ください。出品者から掲載料は受け取っていません。';
  byId('sellers').hidden=!list.length;
  upd();
 }
@@ -938,7 +939,7 @@ function render(){
  rPicks();rStyles();rBrands();rLooks();rSellers();
  byId('newlink').href=L('new',NEWQ);
  const sn=[['ig','Instagram'],['x','X']].filter(([k])=>snsOk(S.sns[k]));
- byId('sns').innerHTML=sn.map(([k,n])=>`<a href="${esc(String(S.sns[k]).trim())}" target="_blank" rel="noopener">${n}<span aria-hidden="true"> ↗</span></a>`).join('')+(sn.length?'<span>お問い合わせは各SNSのDMへ。</span>':'');
+ byId('sns').innerHTML=sn.map(([k,n])=>`<a href="${esc(String(S.sns[k]).trim())}" target="_blank" rel="noopener">${n}<span aria-hidden="true"> ↗</span></a>`).join('')+(sn.length?'<span>お問い合わせ・掲載の取り下げはDMへ。</span>':'');
  byId('sns').hidden=!sn.length;
  const [y,m,d]=String(S.updated).split('-');
  byId('upd').textContent=d?`${y}年${+m}月${+d}日`:S.updated;
